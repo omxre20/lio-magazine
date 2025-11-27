@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lio Magazine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/styles.css">
+
+</head>
+<body>
+
+    <nav class="fullscreen-menu" id="fullMenu">
+        <ul>
+            <li><a href="#" class="menu-main-link">Home</a></li>
+            <li><a href="#" class="menu-main-link">Suscripción</a></li>
+            <li><a href="#" class="menu-main-link">Newsletter</a></li>
+        </ul>
+    </nav>
+
+    <header id="mainHeader">
+        <div class="left-group">
+            <button class="menu-btn" id="menuBtn" onclick="toggleMenu()">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+        </div>
+
+        <div class="center-group">
+            <a href="#" class="logo">Lio</a>
+            
+            <nav class="header-nav">
+                <a href="#" class="header-link">BELLEZA</a>
+                <a href="#" class="header-link">ARTE</a>
+                <a href="#" class="header-link">VIDEOJUEGOS</a>
+                <a href="#" class="header-link">DEPORTES</a>
+                <a href="#" class="header-link">CONTACTO</a>
+            </nav>
+        </div>
+
+        <div class="right-group">
+            <button class="search-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-article container">
+            <div class="hero-image-container">
+                <img src="../img/articles img/seventeen-tecate-pal-norte-2025-1.jpg" alt="Fashion Model main">
+            </div>
+            <span class="category">Portada del Mes</span>
+            <h2 class="hero-title">LOS AUTORES DE SU PROPIA HISTORIA</h2>
+            <p>El Poder Creativo que Redefinió el K-Pop Global</p>
+        </section>
+
+        <div class="secondary-nav-container" id="secondaryNav">
+            <nav class="secondary-nav">
+                <a href="../html/article_beauty.html" class="secondary-link">BELLEZA</a>
+                <a href="../html/article_art.html" class="secondary-link">ARTE</a>
+                <a href="../html/article_videogames.html" class="secondary-link">VIDEOJUEGOS</a>
+                <a href="../html/article_deports.html" class="secondary-link">DEPORTES</a>
+                <a href="#instagram" class="secondary-link">CONTACTO</a>
+            </nav>
+        </div>
+
+        <section class="editorials-section">
+            <h2 class="section-title" style="text-align:center; font-family:var(--primary-font); font-size:2rem; margin-bottom:30px;">TENDENCIAS</h2>
+            <div class="carousel-container">
+                <article class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" class="carousel-img" alt="1">
+                    <div class="carousel-overlay"><span class="category">Alta Costura</span><h3 class="carousel-title">Geometría</h3></div>
+                </article>
+                <article class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1613690399138-a012f706457d?q=80&w=1000&auto=format&fit=crop" class="carousel-img" alt="2">
+                    <div class="carousel-overlay"><span class="category">Street</span><h3 class="carousel-title">Asfalto</h3></div>
+                </article>
+                <article class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1502768876248-e8c2806807c7?q=80&w=1000&auto=format&fit=crop" class="carousel-img" alt="3">
+                    <div class="carousel-overlay"><span class="category">Belleza</span><h3 class="carousel-title">Minimalismo</h3></div>
+                </article>
+                <article class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1588379778218-e5f20984439d?q=80&w=1000&auto=format&fit=crop" class="carousel-img" alt="4">
+                    <div class="carousel-overlay"><span class="category">Color</span><h3 class="carousel-title">Midnight</h3></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="latest-news-section container">
+            <h2 class="section-title" style="text-align: left; font-size: 1.5rem; font-family:var(--primary-font); margin-bottom:20px;">Lo Último</h2>
+            <div class="latest-news-grid">
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1000&auto=format&fit=crop" class="card-img" alt="Make up">
+                    <span class="category">Belleza</span><h3 class="article-title">Labial Rojo</h3>
+                </article>
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=1000&auto=format&fit=crop" class="card-img" alt="Accessories">
+                    <span class="category">Accesorios</span><h3 class="article-title">Guía Dorada</h3>
+                </article>
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=1000&auto=format&fit=crop" class="card-img" alt="Runway">
+                    <span class="category">Pasarela</span><h3 class="article-title">Fashion Week</h3>
+                </article>
+            </div>
+        </section>
+        <div style="height: 500px; background: #fafafa;"></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            
+            <div class="footer-brand">
+                <div class="footer-logo">LIO</div>
+                <p class="follow-text">Siguenos</p>
+                <div class="social-icons">
+                    <a href="#"><img src="../img/logosredes/logo_chiquito_ig.png"/><i class="fab fa-facebook-f" ></i></a>
+                    <a href="#"><img src="../img/logosredes/logo_chiquito_facebook.png"/><i class="fa-brands fa-x-twitter"></i></a>
+                    <a id="instagram"><img src="../img/logosredes/logo_chiquito_X.png"/><i class="fab fa-instagram"></i></a>
+                    <a href="#"><img src="../img/logosredes/logo_chiquito_YT.png"/><i class="fab fa-youtube"></i></a>
+                    <a href="#"><img src="../img/logosredes/logo_chiquito_tiktok.png"/><i class="fab fa-telegram"></i></a>
+                    <a href="#"><img src="../img/logosredes/logo_chiquito_telegram.png"/><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links-group">
+                
+                <div class="link-column">
+                    <h4>Secciones</h4>
+                    <ul>
+                        <li><a href="#">Belleza</a></li>
+                        <li><a href="#">Arte</a></li>
+                        <li><a href="#">VideoJuegos</a></li>
+                        <li><a href="#">Deporte</a></li>
+                    </ul>
+                </div>
+
+                <div class="link-column">
+                    <h4>Contáctenos</h4>
+                    <ul>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Redacción</a></li>
+                        <li><a href="#">Contacto comercial</a></li>
+                        <li><a href="#">Empleo</a></li>
+                    </ul>
+                </div>
+
+                <div class="link-column">
+                    <h4>Legales</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Todos Los Derechos Reservados © 2025 Lio</p>
+        </div>
+    </footer>
+
+    <script src="../scripts/script.js"></script>
+
+    </body>
+
+</html>

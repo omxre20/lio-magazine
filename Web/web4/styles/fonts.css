@@ -1,0 +1,20 @@
+/* font importada desde archivos */
+
+
+@font-face {
+font-family: 'Miskan';
+src: url('../fonts/Miskan.woff') format('woff2'),
+    url('../fonts/Miskan\ Oblique.woff') format('woff'),
+    url('../fonts/Miskan.ttf') format('truetype'),
+    url('../fonts/Miskan.otf') format('opentype');
+font-weight: normal;
+font-style: normal;
+}
+
+@font-face {
+    font-family: 'Miskan';
+    src: url('../fonts/Miskan\ Oblique.otf') format('opentype'),
+    url('../fonts/Miskan\ Oblique.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}

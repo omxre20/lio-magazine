@@ -1,0 +1,264 @@
+
+/* FONTS */
+
+
+
+
+.merriweather-merri {
+  font-family: "Merriweather", serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+/* RESET BASICO */
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #efefef;
+  color: #0b0b0b;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.6;
+  margin: 0;
+}
+
+  /* Header */
+header {
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid transparent;
+  flex-direction: column;
+  box-shadow: 0 0 10px #0007;
+  margin-bottom: 100px;
+}
+
+.header_inicio{
+
+  position: sticky;
+  top: 0px;
+  z-index: 1000;
+  background-color: #efefef;
+  padding: 0;
+}
+
+
+.logo { 
+
+    display: block;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+
+}
+
+.grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+
+#tituloprincipal{
+  text-align: center;
+  font-weight: bold;
+  font-size: 60px;
+  margin-top: 50px;
+  margin-bottom: 50px;
+  font-family: Merriweater;
+
+  
+}
+
+.suscribirse{
+  
+  text-align: center;
+  font-weight: bold;
+}
+
+.btn_suscribe {
+  display:inline-block;
+  background-color: #000000;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 15px;
+  margin-top: 50px;
+  margin-bottom: 100px;
+  color: #efefef;
+  letter-spacing: 5px;
+  box-shadow: 0 0 7px #0007;
+  text-decoration: none;
+}
+
+.btn_suscribe:hover{
+  background-color: rgba(0, 0, 0, 0.863);
+}
+
+.labelvideojuegos{
+  letter-spacing: 5px;
+  font-weight: 900;
+  font-family: sans-serif;
+  margin-right: 100px;
+
+}
+.kicker {
+  font-size: 0.9rem;
+  color: #0b0b0b;
+}
+
+.meta {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 300px;
+}
+
+.lineaarticle{
+  border: none;
+  height: 1px;
+  background-color: #0007;
+  margin-top: 0;
+  margin-bottom: 30px;
+  margin-top: 40px;
+  box-shadow: 0 0 3px 0 #0007;
+  opacity: 40%;
+  
+}
+
+.descripcion{
+  justify-content: center;
+  text-align: center;
+  max-width: 800px;
+  margin: auto;
+  font-weight: 600;
+  letter-spacing: normal;
+  margin-bottom: 100px;
+  font-size: 20px;
+
+
+}
+
+/* --- Estilos del Footer --- */
+        .site-footer {
+            background-color: #262626; /* Color de fondo gris oscuro */
+            color: #ffffff;
+            padding: 40px 20px 20px 20px;
+            font-size: 14px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding-bottom: 30px;
+        }
+
+        /* --- Columna de Marca (Logo y Redes) --- */
+        .footer-brand {
+            flex: 1 1 300px; /* Ocupa más espacio */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centrado como en la imagen para esta columna */
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 50px; /* Tamaño grande para el logo */
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            font-family: miskan;
+        }
+
+        .follow-text {
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+
+        .social-icons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            border: 2px solid #999;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: rgba(0, 0, 0, 0.87);
+            color: #262626;
+            border-color: rgb(255, 255, 255);
+        }
+
+        /* --- Columnas de Enlaces --- */
+        .footer-links-group {
+            flex: 2 1 500px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center; /* Texto centrado en sus columnas */
+        }
+
+        .link-column {
+            margin: 0 15px;
+        }
+
+        .link-column h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .link-column ul {
+            list-style: none;
+        }
+
+        .link-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .link-column ul li a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .link-column ul li a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* --- Barra Inferior (Copyright) --- */
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid #555; /* Línea gris delgada */
+            padding-top: 20px;
+            text-align: center;
+            color: #cccccc;
+            font-size: 13px;
+        }

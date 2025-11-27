@@ -1,0 +1,405 @@
+/* --- GENERAL --- */
+        :root {
+            --primary-font: 'Bodoni Moda', serif;
+            --secondary-font: 'Lato', sans-serif;
+            --black: #111111;
+            --white: #ffffff;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            background-color: var(--white); 
+            color: var(--black); 
+            font-family: sans-serif;
+            overflow-x: hidden; 
+        }
+        a { 
+            text-decoration: none; 
+            color: inherit; 
+            transition: 0.3s; }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between; /* Extremos separados */
+            align-items: center;
+            padding: 0 40px; /* Padding lateral */
+            border-bottom: 1px solid var(--black);
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 2000;
+            height: 100px; /* Altura inicial fija */
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 1. GRUPO IZQUIERDA (Menú) */
+        .left-group {
+            width: 100px; /* Ancho fijo para mantener simetría */
+            display: flex; align-items: center;
+        }
+
+        /* 2. GRUPO CENTRAL (Logo + Categorías) */
+        .center-group {
+            flex-grow: 1; /* Ocupa todo el espacio central */
+            display: flex;
+            flex-direction: column; /* Inicialmente columna (solo se ve el logo) */
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .logo {
+            font-family: var(--primary-font);
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            line-height: 1;
+            transition: all 0.5s ease;
+        }
+
+        /* Categorías dentro del header (ocultas inicialmente) */
+        .header-nav {
+            display: flex;
+            gap: 20px;
+            /* Truco para ocultar con animación */
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            white-space: nowrap; /* Evita que el texto salte de línea */
+            transition: all 0.6s ease;
+        }
+
+        .header-link {
+            font-family: var(--secondary-font);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--white); /* Serán blancos en el modo scrolled */
+            position: relative;
+            top: 2px; /* Pequeño ajuste visual para alinear con el logo */
+        }
+        .header-link:hover { opacity: 0.7; }
+
+        /* 3. GRUPO DERECHA (Lupa) */
+        .right-group {
+            width: 100px; /* Ancho fijo simétrico al izquierdo */
+            display: flex; justify-content: flex-end; align-items: center;
+        }
+        .search-btn { background: none; border: none; cursor: pointer; font-size: 1.5rem; transition: color 0.4s; }
+
+
+        /* === ESTADO SCROLLED (La Transformación) === */
+        header.scrolled {
+            background-color: var(--black);
+            height: 70px; /* Header más delgado */
+            border-bottom: none;
+        }
+
+        /* Colores a Blanco */
+        header.scrolled .logo { color: var(--white); font-size: 1.8rem; margin-right: 30px; /* Separación del logo con las cats */ }
+        header.scrolled .line { background-color: var(--white) !important; }
+        header.scrolled .search-btn { color: var(--white); }
+
+        /* Magia del Centro: Alineación Horizontal */
+        header.scrolled .center-group {
+            flex-direction: row; /* Pone Logo y Categorías en la misma línea */
+        }
+
+        header.scrolled .header-nav {
+            max-width: 800px; /* Se expande para mostrar contenido */
+            opacity: 1;
+        }
+
+
+        /* --- OTROS COMPONENTES (Menú, Hero, etc.) --- */
+        /* Menú Hamburguesa */
+        .menu-btn { background: none; border: none; cursor: pointer; width: 35px; height: 24px; position: relative; z-index: 2001; display: flex; flex-direction: column; justify-content: space-between; }
+        .line { display: block; width: 100%; height: 2px; background-color: var(--black); transition: 0.4s; }
+        .menu-btn.open .line:nth-child(1) { transform: translateY(11px) rotate(45deg); background-color: var(--black)!important; }
+        .menu-btn.open .line:nth-child(2) { opacity: 0; }
+        .menu-btn.open .line:nth-child(3) { transform: translateY(-11px) rotate(-45deg); background-color: var(--black)!important; }
+
+        /* Overlay Menú */
+        .fullscreen-menu { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: var(--white); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1500; transform: translateY(-100%); opacity: 0; transition: 0.6s cubic-bezier(0.77, 0, 0.175, 1); }
+        .fullscreen-menu.active { transform: translateY(0); opacity: 1; }
+        .menu-main-link { font-family: var(--primary-font); font-size: 3rem; color: var(--black); margin: 20px 0; display: block; }
+        .fullscreen-menu ul { list-style: none; text-align: center; }
+
+        /* Nav Secundaria (Trigger) */
+        .secondary-nav-container { 
+            background-color: var(--black);
+            border-top: 1px solid #eee; 
+            border-bottom: 1px solid #eee; 
+            padding: 45px 0; margin-bottom: 40px; 
+            text-align: center; transition: opacity 0.3s;
+
+        }
+
+        .secondary-nav-container.hidden { 
+            opacity: 0; 
+            pointer-events: none; 
+        }
+
+        .secondary-nav { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            flex-wrap: wrap; 
+        }
+
+        .secondary-link { 
+            font-family: var(--secondary-font); 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            font-weight: 700; color: #ffffff; 
+        }
+
+
+        /* Estilos Contenido */
+        main { 
+            width: 100%; 
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 20px; 
+        }
+        .hero-article { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            padding-top: 40px; 
+        }
+        .hero-image-container { 
+            width: 100%; 
+            height: 600px; 
+            background-color: #ddd; 
+            margin-bottom: 20px; 
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .hero-image-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        .hero-title { 
+            font-family: var(--primary-font); 
+            font-size: 3rem; 
+            line-height: 1.1; 
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        .hero-title:hover{
+            text-decoration: underline;
+        }
+
+        
+        /* Carousel */
+        .category { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; display: block; margin-bottom: 10px;}
+        .editorials-section { margin-bottom: 60px; padding-top: 20px; }
+        .carousel-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; padding: 0 20px 30px 20px; scrollbar-width: none; }
+        .carousel-item { flex: 0 0 85%; scroll-snap-align: center; position: relative; aspect-ratio: 3/4; overflow: hidden; }
+        .carousel-img { width: 100%; height: 100%; object-fit: cover; }
+        .carousel-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: var(--white); }
+        .carousel-title { font-family: var(--primary-font); font-size: 1.8rem; }
+        .carousel-img { 
+                 /* ... otros estilos ... */
+                transition: transform 0.5s ease; /* Transición suave para el zoom */
+            }
+        .carousel-item:hover .carousel-img { 
+             transform: scale(1.05); /* Aplica un zoom del 5% al pasar el mouse */
+            }
+
+        /* News */
+        .latest-news-section { border-top: 4px solid var(--black); padding-top: 40px; margin-bottom: 60px; }
+        .latest-news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .article-card { text-align: center; }
+        .card-img { width: 100%; aspect-ratio: 3/4; background-color: #eee; margin-bottom: 15px; object-fit: cover; }
+        .article-title { font-family: var(--primary-font); font-size: 1.5rem; margin-bottom: 10px; }
+
+               /* --- Columna de Marca (Logo y Redes) --- */
+        .footer-brand {
+            flex: 1 1 300px; /* Ocupa más espacio */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centrado como en la imagen para esta columna */
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 50px; /* Tamaño grande para el logo */
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            font-family: miskan;
+        }
+
+        .follow-text {
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+
+        .social-icons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            border: 2px solid #999;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: rgba(0, 0, 0, 0.87);
+            color: #262626;
+            border-color: rgb(255, 255, 255);
+        }
+/* --- Estilos del Footer --- */
+        .site-footer {
+            background-color: #262626; /* Color de fondo gris oscuro */
+            color: #ffffff;
+            padding: 40px 20px 20px 20px;
+            font-size: 14px;
+            
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding-bottom: 30px;
+        }
+
+        /* --- Columna de Marca (Logo y Redes) --- */
+        .footer-brand {
+            flex: 1 1 300px; /* Ocupa más espacio */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centrado como en la imagen para esta columna */
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 50px; /* Tamaño grande para el logo */
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            font-family: miskan;
+        }
+
+        .follow-text {
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+
+        .social-icons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            border: 2px solid #999;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: rgba(0, 0, 0, 0.87);
+            color: #262626;
+            border-color: rgb(255, 255, 255);
+        }
+
+        /* --- Columnas de Enlaces --- */
+        .footer-links-group {
+            flex: 2 1 500px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center; /* Texto centrado en sus columnas */
+        }
+
+        .link-column {
+            margin: 0 15px;
+        }
+
+        .link-column h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .link-column ul {
+            list-style: none;
+        }
+
+        .link-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .link-column ul li a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .link-column ul li a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* --- Barra Inferior (Copyright) --- */
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid #555; /* Línea gris delgada */
+            padding-top: 20px;
+            text-align: center;
+            color: #cccccc;
+            font-size: 13px;
+        }
+
+
+
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            header { padding: 0 20px; }
+            /* En móvil ocultamos las categorías del header para que no rompa el diseño */
+            header.scrolled .header-nav { display: none; }
+            header.scrolled .logo { margin-right: 0; font-size: 1.8rem; }
+            .latest-news-grid { grid-template-columns: 1fr; }
+        }
+        @media (min-width: 1024px) {
+            .carousel-item { flex: 0 0 35%; scroll-snap-align: start; }
+            .carousel-container { padding-left: max(20px, calc((100% - 1200px) / 2)); }
+        }
